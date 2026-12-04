@@ -135,9 +135,9 @@ function AuthInterface({ title, description, children, footer }: AuthInterfacePr
 
 //Components
 function LoginPage({ entityType }: { entityType: EntityType }) {
-	const auth = useAuth();
+	const { authMethods } = useAuth();
 	const isUser = entityType === "user";
-	const login = isUser ? auth.userLogin : auth.organizationLogin;
+	const login = isUser ? authMethods.userLogin : authMethods.organizationLogin;
 	const signupPath = isUser ? APP_ROUTES.user.signup : APP_ROUTES.organization.signup;
 	const resetPasswordPath = isUser ? APP_ROUTES.user.forgotPassword : APP_ROUTES.organization.forgotPassword;
 	const alternateLoginPath = isUser ? APP_ROUTES.organization.login : APP_ROUTES.user.login;
@@ -196,7 +196,9 @@ function LoginPage({ entityType }: { entityType: EntityType }) {
 
 function ForgotPassword({ entityType }: { entityType: EntityType }) {
 	const loginLink = getLoginRoute(entityType);
-	const { forgotPassword } = useAuth();
+	const {
+		authMethods: { forgotPassword },
+	} = useAuth();
 	const {
 		register,
 		handleSubmit,
@@ -254,7 +256,9 @@ export function OrganizationForgotPasswordPage() {
 }
 
 export function UserSignupPage() {
-	const { userSignup } = useAuth();
+	const {
+		authMethods: { userSignup },
+	} = useAuth();
 	const {
 		register,
 		handleSubmit,
@@ -310,7 +314,9 @@ export function UserSignupPage() {
 
 export function OrganizationSignupPage() {
 	const [step, setStep] = useState<number>(1);
-	const { organizationSignup } = useAuth();
+	const {
+		authMethods: { organizationSignup },
+	} = useAuth();
 	const {
 		register,
 		handleSubmit,
@@ -421,7 +427,10 @@ export function ConsentPage() {
 	const scopes = (searchParams.get("scope") ?? "").trim().split(/\s+/).filter(Boolean);
 	const clientName = searchParams.get("client_name");
 	const [isLoading, setIsLoading] = useState<"granted" | "denied" | false>(false);
-	const { entity, consent } = useAuth();
+	const {
+		entity,
+		authMethods: { consent },
+	} = useAuth();
 	const isValidRequest = Boolean(
 		!error && clientId && clientName && redirectUri && responseType && challengeMethod === "S256" && code_challenge && scopes.length > 0,
 	);
@@ -523,7 +532,9 @@ export function VerifyEmailPage() {
 	const navigate = useNavigate();
 	const { magicToken } = useParams();
 	const isValidRequest = magicToken && magicToken.startsWith("mt");
-	const { verifyEmail } = useAuth();
+	const {
+		authMethods: { verifyEmail },
+	} = useAuth();
 
 	async function handleVerify() {
 		if (!isValidRequest) return;
@@ -587,7 +598,9 @@ export function ResetPasswordPage() {
 	const navigate = useNavigate();
 	const { magicToken } = useParams();
 	const isValidRequest = magicToken && magicToken.startsWith("mt");
-	const { resetPassword } = useAuth();
+	const {
+		authMethods: { resetPassword },
+	} = useAuth();
 	const {
 		register,
 		handleSubmit,

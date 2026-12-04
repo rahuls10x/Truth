@@ -28,7 +28,10 @@ interface ApplicationContextType {
 const ApplicationContext = createContext<ApplicationContextType | undefined>(undefined);
 
 export function ApplicationProvider({ children }: { children: ReactNode }) {
-	const { changeUserName, logout } = useAuth();
+	const {
+		changeUserName,
+		authMethods: { logout },
+	} = useAuth();
 	const profileMethods = useProfile(changeUserName);
 	const sessionMethods = useSessions(logout);
 	const clientMethods = useClients();

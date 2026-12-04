@@ -36,7 +36,9 @@ function getInitials(name: string): string {
 
 export function NavEntity({ entity }: NavEntityProps) {
 	const { isMobile } = useSidebar();
-	const { logout } = useAuth();
+	const {
+		authMethods: { logout },
+	} = useAuth();
 	const { theme, toggleTheme } = useTheme();
 
 	return (
